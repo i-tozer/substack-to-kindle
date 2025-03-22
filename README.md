@@ -1,6 +1,6 @@
 # Substack to Kindle
 
-A Go application that converts Substack articles to EPUB, AZW3, or MOBI format and sends them to your Kindle device via email. It can also convert local PDF files to Kindle-compatible formats.
+A Go application that converts Substack articles, WordPress blogs, and other web content to EPUB, AZW3, or MOBI format and sends them to your Kindle device via email. It can also convert local PDF files to Kindle-compatible formats.
 
 ## Prerequisites
 
@@ -47,18 +47,24 @@ To receive documents on your Kindle:
 
 ## Usage
 
-### Converting Substack Articles
+### Converting Web Articles
 
-Convert and send a Substack article to your Kindle:
+Convert and send a Substack or WordPress article to your Kindle:
 
 ```
 go run main.go -url https://example.substack.com/p/article-name
 ```
 
+Or:
+
+```
+go run main.go -url https://example.wordpress.com/2023/04/01/article-name
+```
+
 Or simply:
 
 ```
-go run main.go https://example.substack.com/p/article-name
+go run main.go https://example.com/article-name
 ```
 
 ### Converting PDF Files
@@ -89,7 +95,7 @@ go run main.go -pdf /path/to/your/file.pdf -title "My Book" -author "John Doe" -
 By default, the application converts content to EPUB format, which is the recommended format for sending to Kindle devices. You can specify a different output format using the `-format` flag:
 
 ```
-go run main.go -url https://example.substack.com/p/article-name -format azw3
+go run main.go -url https://example.com/article-name -format azw3
 ```
 
 Or for PDF files:
@@ -106,20 +112,26 @@ go run main.go -pdf /path/to/your/file.pdf -format azw3
 - **AZW3**: Amazon's proprietary format with better formatting and features
 - **MOBI**: Amazon's older format, no longer supported by Send to Kindle service
 
-### Example
+### Examples
 
+Substack article:
 ```
 go run main.go https://dominiccummings.substack.com/p/people-ideas-machines-i-notes-on
 ```
 
+WordPress blog:
+```
+go run main.go https://everythingstudies.com/2018/04/26/a-deep-dive-into-the-harris-klein-controversy/
+```
+
 This will:
-1. Scrape the article "'People, ideas, machines' I: Notes on 'Winning the Next War'" by Dominic Cummings
+1. Scrape the article content, preserving formatting and images
 2. Convert it to EPUB format with proper formatting and images
 3. Send it to your Kindle email address
 
 ## Features
 
-- Scrapes Substack articles preserving formatting and images
+- Scrapes Substack articles, WordPress blogs, and other web content preserving formatting and images
 - Converts local PDF files to Kindle-compatible formats
 - Extracts text from PDFs for better reading experience
 - Converts content to EPUB (default), AZW3, or MOBI format
@@ -131,7 +143,7 @@ This will:
 ## How It Works
 
 1. **Input Processing**:
-   - For Substack URLs: Extracts article content, title, author, and images from the URL
+   - For web content: Automatically detects the site type and extracts article content, title, author, and images from the URL
    - For PDF files: Processes the local PDF file and extracts text content
 2. **Conversion**: 
    - For EPUB: Converts the content directly to EPUB format
@@ -142,7 +154,7 @@ This will:
 
 ## Limitations
 
-- Works only with public Substack articles (no paywall content)
+- Works only with public articles (no paywall content)
 - PDF conversion requires Calibre to be installed for best results
 - Text extraction from PDFs may not preserve complex formatting or images
 - Some complex formatting or interactive elements may not be preserved
@@ -168,10 +180,18 @@ If you encounter issues with the default PDF conversion method, try the followin
 
 4. For complex PDFs, consider pre-processing them with other tools before conversion
 
+### Web Content Scraping Issues
+
+If the application fails to scrape content correctly:
+
+1. Make sure the URL is accessible (not behind a paywall or login)
+2. Try using a different browser to check if the content is publicly accessible
+3. Some websites with complex or heavily JavaScript-dependent layouts may not scrape correctly
+
 ## Project Structure
 
 - `main.go`: Main application entry point
-- `pkg/scraper`: Module for extracting content from Substack articles
+- `pkg/scraper`: Module for extracting content from Substack articles, WordPress blogs, and other web content
 - `pkg/converter`: Module for converting articles to EPUB, AZW3, or MOBI format
 - `pkg/pdfconverter`: Module for converting PDF files to Kindle-compatible formats
 - `pkg/sender`: Module for sending files to Kindle via email 

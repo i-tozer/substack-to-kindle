@@ -25,7 +25,7 @@ func main() {
 	}
 
 	// Parse command line arguments
-	urlFlag := flag.String("url", "", "URL of the Substack article to convert")
+	urlFlag := flag.String("url", "", "URL of the article to convert")
 	pdfFlag := flag.String("pdf", "", "Path to a local PDF file to convert")
 	format := flag.String("format", "epub", "Output format: epub, azw3, or mobi")
 	skipCalibre := flag.Bool("skip-calibre", true, "Skip using Calibre even if it's available (default: true)")
@@ -96,7 +96,7 @@ func main() {
 			if len(flag.Args()) > 0 {
 				articleURL = flag.Args()[0]
 			} else {
-				log.Fatal("Please provide either a Substack article URL using the -url flag or a PDF file using the -pdf flag")
+				log.Fatal("Please provide either an article URL using the -url flag or a PDF file using the -pdf flag")
 			}
 		}
 
@@ -106,15 +106,14 @@ func main() {
 			log.Fatalf("Invalid URL: %v", err)
 		}
 
-		// Check if it's a Substack URL
-		host := parsedURL.Host
-		if !strings.HasSuffix(host, "substack.com") && !strings.Contains(host, ".substack.") {
-			log.Fatal("The URL must be from a Substack site")
+		// Basic URL validation
+		if parsedURL.Scheme == "" || parsedURL.Host == "" {
+			log.Fatal("Invalid URL: must include scheme (http/https) and host")
 		}
 
 		// Step 1: Scrape the article
 		fmt.Println("Scraping article from:", articleURL)
-		article, err := scraper.ScrapeSubstack(articleURL)
+		article, err := scraper.ScrapeURL(articleURL)
 		if err != nil {
 			log.Fatalf("Failed to scrape article: %v", err)
 		}
