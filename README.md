@@ -27,6 +27,7 @@ Calibre is optional and only used if explicitly requested:
    - Set `EMAIL_TO` to your Kindle email address (find this in your Amazon account under "Manage Your Content and Devices" > "Devices")
    - Set `EMAIL_PASSWORD` to your app password (see note below)
    - Set `SMTP_HOST` and `SMTP_PORT` according to your email provider
+   - Set `SMTP_USER` if different from `EMAIL_FROM`
 
 ### Note on Gmail App Passwords
 
